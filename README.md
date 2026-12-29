@@ -2,6 +2,7 @@ SmartATS – AI-Powered Resume Builder & Analyzer
 
 SmartATS is a web-based application designed to help job seekers create professional resumes and analyze them against job descriptions.
 
+Project Link:- <https://smartats-resume-builder.ethiodeploy.app/>
 Features
 
 - User Registration and Login
