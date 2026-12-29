@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Resume | SmartATS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .paper {
+            background: white;
+            max-width: 800px;
+            margin: 35px auto;
+            padding: 45px;
+            box-shadow: 0 5px 30px #0002;
+        }
+        .paper h1 { color: #5268e8; }
+        .paper h2 {
+            margin-top: 25px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+        .paper p { margin-top: 10px; line-height: 1.6; }
+        .download {
+            display: block;
+            margin: 20px auto;
+            padding: 13px 25px;
+            border: 0;
+            border-radius: 8px;
+            background: #5268e8;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="paper">
+    <h1>{{ data.name }}</h1>
+    <p>{{ data.email }} | {{ data.phone }}</p>
+    <p>{{ data.location }} | {{ data.linkedin }}</p>
+
+    <h2>Career Objective</h2>
+    <p>{{ data.objective }}</p>
+
+    <h2>Education</h2>
+    <p>{{ data.degree }}</p>
+    <p>{{ data.college }}</p>
+    <p>{{ data.year }}</p>
+
+    <h2>Technical Skills</h2>
+    <p>{{ data.skills }}</p>
+
+    <h2>Projects</h2>
+    <h3>{{ data.project_name }}</h3>
+    <p>{{ data.project_description }}</p>
+
+    <h2>Experience</h2>
+    <p>{{ data.company }}</p>
+    <p>{{ data.role }}</p>
+    <p>{{ data.experience }}</p>
+</div>
+
+<button class="download" onclick="window.print()">
+    Download / Save as PDF
+</button>
+
+</body>
+</html>
