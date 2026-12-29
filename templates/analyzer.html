@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartATS - Resume Analyzer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#20243a}
+.sidebar{position:fixed;width:240px;height:100vh;background:#191b3a;padding:28px 18px;color:white}
+.logo{font-size:27px;font-weight:bold;margin-bottom:40px}
+.sidebar a{display:block;color:#ddd;text-decoration:none;padding:15px;margin:10px 0;border-radius:9px}
+.sidebar a:hover,.sidebar a.active{background:#4145a0;color:white}
+.main{margin-left:240px;padding:35px}
+.header{background:linear-gradient(120deg,#4f46e5,#8b5cf6);color:white;padding:30px;border-radius:16px;margin-bottom:25px}
+.header h1{margin-top:0}
+.panel{background:white;padding:28px;border-radius:15px;max-width:850px;box-shadow:0 4px 16px #0000000d}
+label{display:block;font-weight:bold;margin:18px 0 9px}
+input[type=file],textarea{width:100%;padding:14px;border:1px solid #d6d8e5;border-radius:8px;font-size:15px}
+textarea{min-height:180px;resize:vertical}
+button{margin-top:22px;background:#4f46e5;color:white;border:0;padding:14px 24px;border-radius:8px;font-size:16px;cursor:pointer}
+button:hover{background:#3730a3}
+.hint{color:#666;font-size:14px}
+@media(max-width:700px){.sidebar{position:relative;width:100%;height:auto}.logo{margin-bottom:15px}.main{margin:0;padding:18px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<div class="logo">SmartATS</div>
+<a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+<a href="{{ url_for('resume_builder') }}">📝 Resume Builder</a>
+<a class="active" href="{{ url_for('analyzer') }}">🤖 Resume Analyzer</a>
+<a href="{{ url_for('my_resumes') }}">📂 My Resumes</a>
+<a href="{{ url_for('logout') }}">🚪 Logout</a>
+</aside>
+
+<main class="main">
+<section class="header">
+<h1>AI Resume Analyzer 🤖</h1>
+<p>Check how well your resume matches a job description.</p>
+</section>
+
+<section class="panel">
+<h2>Analyze Your Resume</h2>
+<p class="hint">Upload your resume in PDF format and paste the job description below.</p>
+
+<form action="{{ url_for('analyze') }}" method="POST" enctype="multipart/form-data">
+<label for="resume">Upload Resume (PDF)</label>
+<input id="resume" type="file" name="resume" accept=".pdf,application/pdf" required>
+
+<label for="job_description">Job Description</label>
+<textarea id="job_description" name="job_description" placeholder="Paste the complete job description here..." required></textarea>
+
+<button type="submit">Analyze My Resume →</button>
+</form>
+</section>
+</main>
+</body>
+</html>
