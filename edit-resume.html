@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Resume - SmartATS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Edit Your Resume</h1>
+
+    <form method="POST">
+
+        <label>Full Name</label>
+        <input type="text" name="name" value="{{ resume['name'] or '' }}" required>
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ resume['email'] or '' }}">
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ resume['phone'] or '' }}">
+
+        <label>LinkedIn</label>
+        <input type="text" name="linkedin" value="{{ resume['linkedin'] or '' }}">
+
+        <label>Location</label>
+        <input type="text" name="location" value="{{ resume['location'] or '' }}">
+
+        <label>Career Objective</label>
+        <textarea name="objective">{{ resume['objective'] or '' }}</textarea>
+
+        <label>Degree</label>
+        <input type="text" name="degree" value="{{ resume['degree'] or '' }}">
+
+        <label>College</label>
+        <input type="text" name="college" value="{{ resume['college'] or '' }}">
+
+        <label>Year</label>
+        <input type="text" name="year" value="{{ resume['year'] or '' }}">
+
+        <label>Skills</label>
+        <textarea name="skills">{{ resume['skills'] or '' }}</textarea>
+
+        <label>Project Name</label>
+        <input type="text" name="project_name" value="{{ resume['project_name'] or '' }}">
+
+        <label>Project Description</label>
+        <textarea name="project_description">{{ resume['project_description'] or '' }}</textarea>
+
+        <label>Company</label>
+        <input type="text" name="company" value="{{ resume['company'] or '' }}">
+
+        <label>Role</label>
+        <input type="text" name="role" value="{{ resume['role'] or '' }}">
+
+        <button type="submit">Update Resume</button>
+    </form>
+
+    <br>
+    <a href="/my-resumes">Back to My Resumes</a>
+</div>
+
+</body>
+</html>

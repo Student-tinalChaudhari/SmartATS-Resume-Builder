@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATS Analysis Result | SmartATS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f5fb;
+    color: #252747;
+}
+
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background: #25285c;
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: #ddd;
+    text-decoration: none;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 9px;
+}
+
+.sidebar a:hover {
+    background: #4145a0;
+    color: white;
+}
+
+.main {
+    margin-left: 230px;
+    padding: 35px;
+}
+
+.header {
+    background: linear-gradient(120deg, #4f46e5, #8b5cf6);
+    color: white;
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    margin-bottom: 10px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 16px #0000000d;
+}
+
+.score-layout {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.score-ring {
+    width: 165px;
+    height: 165px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(#4f46e5 0%, #e6e8f0 0%);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.score-ring:before {
+    content: "";
+    position: absolute;
+    width: 125px;
+    height: 125px;
+    background: white;
+    border-radius: 50%;
+}
+
+.score-value {
+    position: relative;
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #4f46e5;
+}
+
+.score-value small {
+    display: block;
+    font-size: 12px;
+    color: #777;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.item {
+    padding: 10px 12px;
+    margin: 8px 0;
+    background: #f5f6fb;
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+}
+
+.good {
+    border-left: 4px solid #16a36a;
+}
+
+.bad {
+    border-left: 4px solid #e04b59;
+}
+
+.tip {
+    border-left: 4px solid #4f46e5;
+}
+
+.button {
+    display: inline-block;
+    background: #4f46e5;
+    color: white;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    margin: 5px 8px 5px 0;
+}
+
+.button:hover {
+    background: #3730a3;
+}
+
+.secondary {
+    background: #333b5b;
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">SmartATS</div>
+
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('resume_builder') }}">Resume Builder</a>
+    <a href="{{ url_for('analyzer') }}">Resume Analyzer</a>
+    <a href="{{ url_for('my_resumes') }}">My Resumes</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h1>ATS Analysis Report</h1>
+        <p>Your resume analysis results are ready.</p>
+    </div>
+
+    <div class="panel">
+        <h2>Overall ATS Score</h2>
+
+        <div class="score-layout">
+            <div class="score-ring" data-score="{{ score }}">
+                <div class="score-value">
+                    {{ score }}%
+                    <small>ATS Score</small>
+                </div>
+            </div>
+
+            <div>
+                <h2>Resume Performance</h2>
+                <p>Your resume has been analyzed against the provided job description.</p>
+                <p style="margin-top:12px;">
+                    Improve your missing skills and keywords to make your resume more relevant.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="columns">
+
+        <div class="panel">
+            <h2>Matched Skills</h2>
+            {% for item in matched_skills %}
+                <div class="item good">✓ {{ item }}</div>
+            {% else %}
+                <p>No matched skills found.</p>
+            {% endfor %}
+        </div>
+
+        <div class="panel">
+            <h2>Missing Skills</h2>
+            {% for item in missing_skills %}
+                <div class="item bad">✗ {{ item }}</div>
+            {% else %}
+                <p>No missing skills found.</p>
+            {% endfor %}
+        </div>
+
+        <div class="panel">
+            <h2>Strengths</h2>
+            {% for item in strengths %}
+                <div class="item good">{{ item }}</div>
+            {% else %}
+                <p>No strengths available.</p>
+            {% endfor %}
+        </div>
+
+        <div class="panel">
+            <h2>Weak Points</h2>
+            {% for item in weak_points %}
+                <div class="item bad">{{ item }}</div>
+            {% else %}
+                <p>No weak points available.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h2>Improvement Suggestions</h2>
+
+        {% for item in suggestions %}
+            <div class="item tip">
+                {{ loop.index }}. {{ item }}
+            </div>
+        {% else %}
+            <p>No suggestions available.</p>
+        {% endfor %}
+    </div>
+
+    <div class="panel">
+        <h2>Next Steps</h2>
+        <p>Use the suggestions above to improve your resume before applying for jobs.</p>
+
+        <br>
+
+        <a href="{{ url_for('download_report') }}" class="button">
+            Download Analysis Report
+        </a>
+
+        <a href="{{ url_for('analyzer') }}" class="button secondary">
+            Analyze Another Resume
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="button secondary">
+            Dashboard
+        </a>
+    </div>
+
+    <p style="color:#777;font-size:13px;margin-bottom:20px;">
+        Note: This ATS score is based on keyword matching and is not a complete AI evaluation.
+    </p>
+
+</div>
+
+<script>
+document.querySelectorAll(".score-ring").forEach(function(ring) {
+    let score = Number(ring.dataset.score) || 0;
+    score = Math.max(0, Math.min(100, score));
+
+    ring.style.background =
+        `conic-gradient(#4f46e5 ${score}%, #e6e8f0 ${score}%)`;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartATS Resume Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .builder {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+        }
+        .builder h1 { margin-bottom: 10px; }
+        .builder p { color: #667085; margin-bottom: 25px; }
+        .resume-form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px #0000000b;
+        }
+        .resume-form h2 {
+            margin: 25px 0 15px;
+            color: #5268e8;
+            font-size: 20px;
+        }
+        .resume-form input, .resume-form textarea {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0 15px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+        .resume-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+        .generate-btn {
+            border: none;
+            background: #5268e8;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+        @media(max-width:600px) {
+            .builder { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Smart<span>ATS</span></div>
+    <a href="/dashboard" class="nav-btn">Dashboard</a>
+</header>
+
+<main class="builder">
+    <p class="tag">CREATE YOUR PROFESSIONAL RESUME</p>
+    <h1>Resume Builder</h1>
+    <p>Enter your details to create your professional resume.</p>
+
+    <form class="resume-form" action="/generate-resume" method="POST">
+
+        <h2>Personal Information</h2>
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="tel" name="phone" placeholder="Phone Number">
+        <input type="text" name="linkedin" placeholder="LinkedIn Profile URL">
+        <input type="text" name="location" placeholder="City / Location">
+
+        <h2>Career Objective</h2>
+        <textarea name="objective" placeholder="Write your career objective"></textarea>
+
+        <h2>Education</h2>
+        <input type="text" name="degree" placeholder="Degree / Course">
+        <input type="text" name="college" placeholder="College / University">
+        <input type="text" name="year" placeholder="Passing Year">
+
+        <h2>Technical Skills</h2>
+        <textarea name="skills" placeholder="Python, HTML, CSS, JavaScript, MySQL"></textarea>
+
+        <h2>Projects</h2>
+        <input type="text" name="project_name" placeholder="Project Name">
+        <textarea name="project_description" placeholder="Describe your project"></textarea>
+
+        <h2>Internship / Experience</h2>
+        <input type="text" name="company" placeholder="Company Name">
+        <input type="text" name="role" placeholder="Job Role / Internship Role">
+        <textarea name="experience" placeholder="Describe your experience"></textarea>
+
+        <button type="submit" class="generate-btn">
+            Generate My Resume →
+        </button>
+
+    </form>
+</main>
+
+</body>
+</html>
