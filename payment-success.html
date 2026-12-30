@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartATS | Payment Successful</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6ff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .success-card {
+            background: white;
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px #00000012;
+        }
+
+        .check {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #5145a5;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 22px;
+            background: #5145a5;
+            color: white;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="success-card">
+        <div class="check">✓</div>
+
+        <h1>Payment Successful!</h1>
+
+        <p>
+            Your SmartATS demo subscription has been activated.
+        </p>
+
+        <h2>{{ plan_name }} Plan</h2>
+
+        <p>Thank you for choosing SmartATS.</p>
+
+        <a href="{{ url_for('dashboard') }}" class="btn">
+            Go to Dashboard
+        </a>
+    </div>
+
+</body>
+</html>
