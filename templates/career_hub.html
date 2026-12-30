@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartATS | AI Career Hub</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5fb;font-family:Arial,sans-serif;color:#25264b}
+header{background:linear-gradient(120deg,#24245c,#6755d9);color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header a{color:white;text-decoration:none;font-weight:bold}
+main{max-width:1150px;margin:30px auto;padding:15px}
+.hero{background:linear-gradient(120deg,#312c79,#7060df);color:white;padding:32px;border-radius:16px;margin-bottom:25px}
+.hero h1{margin-top:0;font-size:30px}
+.hero p{line-height:1.6}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+button{border:0;padding:12px 17px;border-radius:8px;background:#584bd0;color:white;cursor:pointer;font-weight:bold}
+button:hover{opacity:.86}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tabs button{background:white;color:#403a9a;border:1px solid #ddd}
+.tabs button.active{background:#584bd0;color:white}
+.card{background:white;padding:25px;border-radius:14px;margin-bottom:20px;box-shadow:0 5px 20px #20204010}
+input,textarea,select{width:100%;padding:12px;margin:8px 0 16px;border:1px solid #d6d6e5;border-radius:7px;font:inherit}
+textarea{min-height:105px;resize:vertical}
+label{font-weight:bold;font-size:14px}
+.result{background:#f2f1ff;padding:17px;border-radius:9px;margin-top:15px;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.question{padding:15px;background:#f5f4ff;border-radius:9px;margin:12px 0}
+.small{font-size:13px;color:#777}
+.score{font-size:27px;font-weight:bold;color:#5749c8}
+.progress-track{height:9px;background:#e8e6f8;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;width:0;background:#6554dc;transition:.3s}
+.timer{font-weight:bold;color:#6554dc;font-size:18px}
+video{width:100%;max-width:500px;background:#111;border-radius:10px;margin:12px 0}
+.secondary{background:#74758a}
+.success{color:#16834c;font-weight:bold}
+.danger{color:#c43b4b}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.roadmap-step{display:flex;gap:10px;align-items:flex-start;padding:12px;background:#f7f6ff;border-radius:8px;margin:9px 0}
+.roadmap-step input{width:auto;margin:3px 0}
+.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;color:#888;padding:25px;font-size:13px}
+@media(max-width:700px){main{padding:10px}.hero{padding:22px}.hero h1{font-size:24px}.grid{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>SmartATS Career Hub</h2>
+<a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+</header>
+
+<main>
+
+<div class="hero">
+<h1>Your AI Career Preparation Hub</h1>
+<p>Practice interviews, evaluate your preparation, discover career opportunities and build your professional future.</p>
+</div>
+
+<div class="tabs">
+<button class="active" onclick="showTab('interview',this)">Mock Interview</button>
+<button onclick="showTab('voice',this)">Voice Interview</button>
+<button onclick="showTab('video',this)">Video Interview</button>
+<button onclick="showTab('jobs',this)">Job Matching</button>
+<button onclick="showTab('cover',this)">Cover Letter</button>
+<button onclick="showTab('roadmap',this)">Career Roadmap</button>
+</div>
+
+<!-- MOCK INTERVIEW -->
+<section id="interview" class="card">
+<h2>AI Mock Interview</h2>
+<p class="small">Practice common interview questions and receive automated practice feedback.</p>
+
+<label>Choose Interview Type</label>
+<select id="category">
+<option>HR</option>
+<option>Python Developer</option>
+<option>Web Developer</option>
+<option>Data Analyst</option>
+</select>
+
+<div class="action-row">
+<button id="startInterviewBtn" onclick="startInterview()">Start Interview</button>
+<button class="secondary" onclick="resetInterview()">Reset</button>
+</div>
+
+<div id="interviewArea" class="hidden">
+<div class="grid">
+<div>
+<p><b>Interview Progress</b></p>
+<p id="progressText" class="small">0 of 5 answered</p>
+<div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+</div>
+<div>
+<p><b>Practice Timer</b></p>
+<p id="timer" class="timer">05:00</p>
+</div>
+</div>
+
+<div id="questions"></div>
+
+<div class="action-row">
+<button onclick="evaluateInterview()">Evaluate My Answers</button>
+<button class="secondary" onclick="resetInterview()">Restart Interview</button>
+</div>
+</div>
+
+<div id="evaluation" class="result hidden"></div>
+
+<!-- NEW PDF DOWNLOAD BUTTON -->
+<div id="reportActions" class="action-row hidden">
+<button onclick="downloadInterviewReport()">
+Download Interview Report PDF
+</button>
+</div>
+
+</section>
+
+<!-- VOICE INTERVIEW -->
+<section id="voice" class="card hidden">
+<h2>Voice Interview Practice</h2>
+<p class="small">Use your microphone to practice speaking. Browser speech recognition support may vary.</p>
+
+<div class="action-row">
+<button onclick="startVoice()">Start Speaking</button>
+<button class="secondary" onclick="stopVoice()">Stop Speaking</button>
+<button class="secondary" onclick="clearVoice()">Clear Transcript</button>
+</div>
+
+<div id="voiceStatus" class="result">Your spoken answer will appear here.</div>
+<p id="voiceInfo" class="small">Microphone is currently off.</p>
+</section>
+
+<!-- VIDEO INTERVIEW -->
+<section id="video" class="card hidden">
+<h2>Video Interview Practice</h2>
+<p class="small">Enable your camera to practice speaking in front of the camera.</p>
+
+<video id="camera" autoplay muted playsinline></video>
+
+<div class="action-row">
+<button onclick="startCamera()">Start Camera</button>
+<button class="secondary" onclick="stopCamera()">Stop Camera</button>
+</div>
+
+<p id="cameraStatus" class="small">Camera is currently off.</p>
+<p class="small">This feature currently provides a local camera preview. It does not record or analyse video.</p>
+</section>
+
+<!-- JOB MATCHING -->
+<section id="jobs" class="card hidden">
+<h2>Job Matching Assistant</h2>
+<p class="small">Compare your entered skills with the sample job roles available in this demo.</p>
+
+<label>Enter Your Skills</label>
+<textarea id="jobSkills" placeholder="Python, Flask, SQL, HTML, CSS, JavaScript"></textarea>
+
+<button onclick="matchJobs()">Find Matching Jobs</button>
+
+<div id="jobResults" class="result hidden"></div>
+</section>
+
+<!-- COVER LETTER -->
+<section id="cover" class="card hidden">
+<h2>Cover Letter Generator</h2>
+
+<label>Your Name</label>
+<input id="candidateName" placeholder="Your full name">
+
+<label>Job Role</label>
+<input id="jobRole" placeholder="Python Developer">
+
+<label>Company Name</label>
+<input id="companyName" placeholder="Company name">
+
+<label>Your Skills</label>
+<textarea id="coverSkills" placeholder="Python, Flask, SQL..."></textarea>
+
+<label>Experience / Projects</label>
+<textarea id="coverExperience" placeholder="Describe your projects and experience"></textarea>
+
+<button onclick="generateCover()">Generate Cover Letter</button>
+
+<div id="coverResult" class="result hidden"></div>
+
+<div id="coverActions" class="action-row hidden">
+<button onclick="copyCover()">Copy Letter</button>
+<button class="secondary" onclick="downloadCover()">Download .txt</button>
+</div>
+</section>
+
+<!-- CAREER ROADMAP -->
+<section id="roadmap" class="card hidden">
+<h2>Career Roadmap</h2>
+<p class="small">Select your career goal to view a suggested learning roadmap.</p>
+
+<label>Select Career Goal</label>
+<select id="careerRole">
+<option>Python Developer</option>
+<option>Data Analyst</option>
+<option>Web Developer</option>
+<option>AI / ML Developer</option>
+</select>
+
+<button onclick="getRoadmap()">Generate My Roadmap</button>
+
+<div id="roadmapResult" class="result hidden"></div>
+</section>
+
+</main>
+
+<footer>
+SmartATS Career Hub | Build Skills. Prepare Better. Grow Your Career.
+</footer>
+
+<script>
+let interviewQuestions = [];
+let cameraStream = null;
+let recognition = null;
+let timerInterval = null;
+let secondsRemaining = 300;
+let voiceTranscript = "";
+
+/* Stores latest evaluation for PDF download */
+let latestInterviewReport = null;
+
+function showTab(id, button) {
+    document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+    if (button) button.classList.add("active");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[c]));
+}
+
+async function postData(url, data) {
+    const response = await fetch(url, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    });
+
+    let result;
+    try {
+        result = await response.json();
+    } catch {
+        throw new Error("Server returned an unexpected response.");
+    }
+
+    if (!response.ok) {
+        throw new Error(result.error || "Request failed.");
+    }
+
+    return result;
+}
+
+/* MOCK INTERVIEW */
+
+async function startInterview() {
+    try {
+        const category = document.getElementById("category").value;
+        const data = await postData("/mock-interview", {category});
+
+        interviewQuestions = data.questions || [];
+
+        if (!interviewQuestions.length) {
+            throw new Error("No interview questions were returned.");
+        }
+
+        latestInterviewReport = null;
+        document.getElementById("reportActions").classList.add("hidden");
+
+        const container = document.getElementById("questions");
+        container.innerHTML = "";
+
+        interviewQuestions.forEach((question, index) => {
+            const div = document.createElement("div");
+            div.className = "question";
+
+            const heading = document.createElement("b");
+            heading.textContent = `Question ${index + 1}: ${question}`;
+
+            const textarea = document.createElement("textarea");
+            textarea.id = "answer" + index;
+            textarea.placeholder = "Type your answer here...";
+            textarea.addEventListener("input", updateProgress);
+
+            div.appendChild(heading);
+            div.appendChild(textarea);
+            container.appendChild(div);
+        });
+
+        document.getElementById("interviewArea").classList.remove("hidden");
+        document.getElementById("evaluation").classList.add("hidden");
+
+        secondsRemaining = 300;
+        updateTimer();
+        updateProgress();
+
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            secondsRemaining--;
+            updateTimer();
+
+            if (secondsRemaining <= 0) {
+                clearInterval(timerInterval);
+                alert("Practice time is over. You can now evaluate your answers.");
+            }
+        }, 1000);
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+function updateTimer() {
+    const min = Math.floor(secondsRemaining / 60);
+    const sec = secondsRemaining % 60;
+
+    document.getElementById("timer").textContent =
+        String(min).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+}
+
+function updateProgress() {
+    const answered = interviewQuestions.filter((q, i) => {
+        const field = document.getElementById("answer" + i);
+        return field && field.value.trim().length > 0;
+    }).length;
+
+    const total = interviewQuestions.length || 1;
+
+    document.getElementById("progressText").textContent =
+        answered + " of " + interviewQuestions.length + " answered";
+
+    document.getElementById("progressFill").style.width =
+        (answered / total * 100) + "%";
+}
+
+async function evaluateInterview() {
+    if (!interviewQuestions.length) {
+        alert("Please start an interview first.");
+        return;
+    }
+
+    const answers = interviewQuestions.map((question, index) => ({
+        question,
+        answer: document.getElementById("answer" + index).value
+    }));
+
+    try {
+        const data = await postData("/evaluate-interview", {answers});
+
+        clearInterval(timerInterval);
+
+        // Save report data for PDF download
+        latestInterviewReport = data;
+
+        const result = document.getElementById("evaluation");
+
+        result.innerHTML = `
+            <div class="score">Practice Score: ${Number(data.average_score)}/100</div>
+            <p>${escapeHTML(data.overall_feedback)}</p>
+            ${data.results.map(item => `
+                <div class="question">
+                    <b>${escapeHTML(item.question)}</b>
+                    <p>Score: ${Number(item.score)}/100</p>
+                    <p>${escapeHTML(item.feedback)}</p>
+                </div>
+            `).join("")}
+            <p class="small">This is automated practice feedback based on answer length and keyword indicators, not a full AI assessment of answer accuracy.</p>
+        `;
+
+        result.classList.remove("hidden");
+
+        // Show PDF button only after successful evaluation
+        document.getElementById("reportActions").classList.remove("hidden");
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+/* DOWNLOAD INTERVIEW PDF */
+
+async function downloadInterviewReport() {
+
+    if (!latestInterviewReport || !latestInterviewReport.results) {
+        alert("Please evaluate your interview first.");
+        return;
+    }
+
+    const button = document.querySelector("#reportActions button");
+
+    button.disabled = true;
+    button.textContent = "Generating PDF...";
+
+    try {
+
+        const response = await fetch("/download-interview-report", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(latestInterviewReport)
+        });
+
+        if (!response.ok) {
+            let message = "Unable to download interview report.";
+
+            try {
+                const errorData = await response.json();
+                message = errorData.error || message;
+            } catch (e) {}
+
+            throw new Error(message);
+        }
+
+        const blob = await response.blob();
+
+        if (blob.type && !blob.type.includes("pdf")) {
+            throw new Error("Server did not return a PDF file.");
+        }
+
+        const url = window.URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "SmartATS_Interview_Report.pdf";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        window.URL.revokeObjectURL(url);
+
+    } catch (error) {
+        alert(error.message);
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Download Interview Report PDF";
+    }
+}
+
+function resetInterview() {
+    clearInterval(timerInterval);
+    interviewQuestions = [];
+    latestInterviewReport = null;
+
+    document.getElementById("questions").innerHTML = "";
+    document.getElementById("interviewArea").classList.add("hidden");
+    document.getElementById("evaluation").classList.add("hidden");
+    document.getElementById("reportActions").classList.add("hidden");
+    document.getElementById("progressFill").style.width = "0%";
+    document.getElementById("timer").textContent = "05:00";
+}
+
+/* VOICE INTERVIEW */
+
+function startVoice() {
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Speech recognition is not supported. Try Google Chrome.");
+        return;
+    }
+
+    if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognition.onresult = event => {
+        let currentText = "";
+
+        for (let i = 0; i < event.results.length; i++) {
+            currentText += event.results[i][0].transcript + " ";
+        }
+
+        voiceTranscript = currentText.trim();
+        document.getElementById("voiceStatus").textContent = voiceTranscript;
+    };
+
+    recognition.onstart = () => {
+        document.getElementById("voiceInfo").textContent = "Listening...";
+    };
+
+    recognition.onend = () => {
+        document.getElementById("voiceInfo").textContent = "Microphone listening stopped.";
+    };
+
+    recognition.onerror = event => {
+        document.getElementById("voiceInfo").textContent =
+            "Microphone error: " + event.error;
+    };
+
+    try {
+        recognition.start();
+    } catch (error) {
+        alert("Voice recognition could not start. Try again.");
+    }
+}
+
+function stopVoice() {
+    if (recognition) {
+        recognition.stop();
+    }
+}
+
+function clearVoice() {
+    stopVoice();
+    voiceTranscript = "";
+    document.getElementById("voiceStatus").textContent =
+        "Your spoken answer will appear here.";
+}
+
+/* VIDEO INTERVIEW */
+
+async function startCamera() {
+    try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw new Error("Camera access requires HTTPS or localhost.");
+        }
+
+        stopCamera();
+
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+        });
+
+        document.getElementById("camera").srcObject = cameraStream;
+        document.getElementById("cameraStatus").textContent =
+            "Camera is active. Practice your interview.";
+
+    } catch (error) {
+        document.getElementById("cameraStatus").textContent = error.message;
+        alert("Camera access failed. Check browser permissions.");
+    }
+}
+
+function stopCamera() {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+
+    document.getElementById("camera").srcObject = null;
+    document.getElementById("cameraStatus").textContent = "Camera is off.";
+}
+
+/* JOB MATCHING */
+
+async function matchJobs() {
+    const skills = document.getElementById("jobSkills").value.trim();
+
+    if (!skills) {
+        alert("Please enter your skills.");
+        return;
+    }
+
+    try {
+        const data = await postData("/job-matching", {skills});
+        const el = document.getElementById("jobResults");
+
+        el.innerHTML = data.matches.map(job => `
+            <div class="question">
+                <h3>${escapeHTML(job.role)}</h3>
+                <p><b>Compatibility:</b> ${Number(job.score)}%</p>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width:${Number(job.score)}%"></div>
+                </div>
+                <p><b>Matched skills:</b> ${escapeHTML((job.matched_skills || []).join(", ") || "None")}</p>
+                <p><b>Skills to develop:</b> ${escapeHTML((job.missing_skills || []).join(", ") || "None")}</p>
+                <small>${escapeHTML(job.level)}</small>
+            </div>
+        `).join("");
+
+        el.classList.remove("hidden");
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+/* COVER LETTER */
+
+async function generateCover() {
+    const name = document.getElementById("candidateName").value.trim();
+    const role = document.getElementById("jobRole").value.trim();
+    const company = document.getElementById("companyName").value.trim();
+
+    if (!name || !role || !company) {
+        alert("Please enter your name, job role and company.");
+        return;
+    }
+
+    try {
+        const data = await postData("/cover-letter", {
+            name,
+            role,
+            company,
+            skills: document.getElementById("coverSkills").value,
+            experience: document.getElementById("coverExperience").value
+        });
+
+        const el = document.getElementById("coverResult");
+        el.textContent = data.letter;
+        el.classList.remove("hidden");
+        document.getElementById("coverActions").classList.remove("hidden");
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function copyCover() {
+    const text = document.getElementById("coverResult").textContent;
+
+    if (!text.trim()) {
+        alert("Generate a cover letter first.");
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(text);
+        alert("Cover letter copied!");
+    } catch (error) {
+        alert("Clipboard access failed. Select and copy the letter manually.");
+    }
+}
+
+function downloadCover() {
+    const text = document.getElementById("coverResult").textContent;
+
+    if (!text.trim()) {
+        alert("Generate a cover letter first.");
+        return;
+    }
+
+    const blob = new Blob([text], {type: "text/plain"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "SmartATS_Cover_Letter.txt";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+/* CAREER ROADMAP */
+
+async function getRoadmap() {
+    try {
+        const role = document.getElementById("careerRole").value;
+        const data = await postData("/career-roadmap", {role});
+
+        const el = document.getElementById("roadmapResult");
+
+        el.innerHTML = `
+            <h3>${escapeHTML(data.role)} Roadmap</h3>
+            <p class="small">Tick each step as you complete it.</p>
+            ${data.steps.map((step, index) => `
+                <label class="roadmap-step">
+                    <input type="checkbox">
+                    <span>Step ${index + 1}: ${escapeHTML(step)}</span>
+                </label>
+            `).join("")}
+        `;
+
+        el.classList.remove("hidden");
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+window.addEventListener("beforeunload", () => {
+    clearInterval(timerInterval);
+
+    if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+    }
+
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+    }
+});
+</script>
+
+</body>
+</html>

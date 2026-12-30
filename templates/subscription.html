@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartATS - Subscription Plans</title>
+
+    <title>SmartATS | Subscription Plans</title>
 
     <style>
         * {
@@ -18,28 +19,42 @@
             background: #f4f6ff;
             color: #202344;
             padding: 45px 20px;
+            min-height: 100vh;
         }
 
         .container {
-            max-width: 1050px;
+            max-width: 1100px;
             margin: auto;
             text-align: center;
         }
 
         h1 {
-            font-size: 36px;
+            font-size: 34px;
             margin-bottom: 12px;
         }
 
         .subtitle {
             color: #666;
-            margin-bottom: 40px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .current-plan {
+            display: inline-block;
+            background: #e8eaff;
+            color: #4338a8;
+            border: 1px solid #d5d6ff;
+            border-radius: 10px;
+            padding: 13px 22px;
+            margin-bottom: 35px;
+            font-size: 15px;
         }
 
         .plans {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 22px;
+            align-items: stretch;
         }
 
         .plan {
@@ -48,6 +63,14 @@
             border-radius: 16px;
             box-shadow: 0 5px 25px #00000012;
             border: 1px solid #e5e7f5;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .plan:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px #00000018;
         }
 
         .featured {
@@ -55,8 +78,13 @@
             transform: translateY(-8px);
         }
 
+        .featured:hover {
+            transform: translateY(-12px);
+        }
+
         .plan h2 {
             margin-bottom: 15px;
+            font-size: 23px;
         }
 
         .price {
@@ -69,32 +97,56 @@
         .price small {
             font-size: 14px;
             color: #777;
+            font-weight: normal;
         }
 
         ul {
             list-style: none;
             text-align: left;
-            margin: 25px 0;
+            margin: 20px 0;
+            flex-grow: 1;
         }
 
         li {
-            padding: 10px 0;
+            padding: 11px 0;
             border-bottom: 1px solid #eee;
+            font-size: 14px;
+            line-height: 1.5;
         }
 
         button {
             width: 100%;
-            padding: 13px;
+            padding: 14px;
             background: #5b50d6;
             color: white;
             border: none;
             border-radius: 8px;
-            font-size: 16px;
+            font-size: 15px;
+            font-weight: bold;
             cursor: pointer;
+            margin-top: 12px;
+            transition: 0.3s;
         }
 
         button:hover {
             background: #4037ae;
+        }
+
+        button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .free-btn {
+            background: #777;
+        }
+
+        .free-btn:hover {
+            background: #555;
+        }
+
+        .featured-btn {
+            background: #312e81;
         }
 
         .back {
@@ -102,15 +154,70 @@
             margin-top: 30px;
             color: #554bd5;
             text-decoration: none;
+            font-weight: bold;
         }
 
-        @media(max-width: 750px) {
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .notice {
+            margin: 30px auto 0;
+            padding: 16px;
+            max-width: 650px;
+            background: #eeedff;
+            color: #5145a5;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .plan-label {
+            display: inline-block;
+            background: #eeedff;
+            color: #554bd5;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .plan-note {
+            color: #777;
+            font-size: 12px;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 850px) {
             .plans {
-                grid-template-columns: 1fr;
+                grid-template-columns: 1fr 1fr;
             }
 
             .featured {
                 transform: none;
+            }
+
+            .featured:hover {
+                transform: translateY(-5px);
+            }
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 30px 15px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .plans {
+                grid-template-columns: 1fr;
+            }
+
+            .plan {
+                padding: 25px 18px;
             }
         }
     </style>
@@ -123,74 +230,186 @@
     <h1>Choose Your SmartATS Plan</h1>
 
     <p class="subtitle">
-        Build better resumes and improve your ATS score.
+        Build professional resumes and improve your ATS compatibility.
+        Choose the plan that matches your career goals.
     </p>
+
+    <div class="current-plan">
+        Current Subscription:
+        <strong>{{ current_plan | default('Free') }}</strong>
+    </div>
 
     <div class="plans">
 
+        <!-- FREE PLAN -->
+
         <div class="plan">
+
             <h2>Free</h2>
+
+            <span class="plan-label">Starter Plan</span>
+
             <div class="price">₹0</div>
 
             <ul>
                 <li>✓ 1 Resume Creation</li>
                 <li>✓ Basic Resume Download</li>
-                <li>✓ Limited ATS Analysis</li>
+                <li>✓ 2 ATS Analyses</li>
+                <li>✓ Basic ATS Report</li>
+                <li>✓ Resume Management</li>
             </ul>
 
-            <button onclick="alert('You selected Free Plan')">
-                Current Free Plan
-            </button>
+            {% if current_plan == 'Free' %}
+
+                <button class="free-btn" disabled>
+                    Current Plan
+                </button>
+
+            {% else %}
+
+                <button class="free-btn" disabled>
+                    Free Plan
+                </button>
+
+            {% endif %}
+
         </div>
 
+
+        <!-- BASIC PLAN -->
+
         <div class="plan">
+
             <h2>Basic</h2>
-            <div class="price">₹49 <small>/ month</small></div>
+
+            <span class="plan-label">For Students</span>
+
+            <div class="price">
+                ₹99 <small>/ month</small>
+            </div>
 
             <ul>
                 <li>✓ 5 Resume Creations</li>
                 <li>✓ 10 ATS Analyses</li>
-                <li>✓ PDF Downloads</li>
-                <li>✓ Matched Skills</li>
-                <li>✓ Missing Skills</li>
+                <li>✓ PDF Resume Downloads</li>
+                <li>✓ Matched Keywords</li>
+                <li>✓ Missing Keywords</li>
+                <li>✓ Resume Suggestions</li>
             </ul>
 
-            <button onclick="selectPlan('basic', 49)">
-                Choose Basic
-            </button>
+            {% if current_plan == 'Basic' %}
+
+                <button disabled>
+                    Current Plan
+                </button>
+
+            {% else %}
+
+                <button onclick="selectPlan('Basic', 99)">
+                    Choose Basic
+                </button>
+
+            {% endif %}
+
         </div>
 
+
+        <!-- ADVANCED PLAN -->
+
         <div class="plan featured">
+
             <h2>Advanced ⭐</h2>
-            <div class="price">₹99 <small>/ month</small></div>
+
+            <span class="plan-label">Popular Plan</span>
+
+            <div class="price">
+                ₹199 <small>/ month</small>
+            </div>
 
             <ul>
-                <li>✓ Unlimited Resume Creation</li>
-                <li>✓ Unlimited ATS Analysis</li>
+                <li>✓ 20 Resume Creations</li>
+                <li>✓ 50 ATS Analyses</li>
                 <li>✓ Detailed ATS Reports</li>
-                <li>✓ Advanced Skill Matching</li>
-                <li>✓ PDF Report Download</li>
+                <li>✓ Advanced Keyword Matching</li>
+                <li>✓ Resume Optimization Tools</li>
+                <li>✓ PDF Report Downloads</li>
+                <li>✓ Career Hub Access</li>
             </ul>
 
-            <button onclick="selectPlan('advanced', 99)">
-                Choose Advanced
-            </button>
+            {% if current_plan == 'Advanced' %}
+
+                <button class="featured-btn" disabled>
+                    Current Plan
+                </button>
+
+            {% else %}
+
+                <button
+                    class="featured-btn"
+                    onclick="selectPlan('Advanced', 199)">
+                    Choose Advanced
+                </button>
+
+            {% endif %}
+
         </div>
 
     </div>
 
-    <a href="/dashboard" class="back">← Back to Dashboard</a>
+
+    <div class="notice">
+
+        <strong>Demo Mode:</strong>
+
+        Payments are simulated for project demonstration.
+        No real money will be charged.
+
+        <br>
+
+        Your selected plan will be activated in the SmartATS demo database.
+
+    </div>
+
+
+    <a href="{{ url_for('dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
 
 </div>
 
+
 <script>
-function selectPlan(plan, amount) {
-    alert(
-        "You selected " + plan.toUpperCase() +
-        " Plan for ₹" + amount +
-        ". Payment integration will be added next."
+
+function selectPlan(planName, amount) {
+
+    const confirmPayment = confirm(
+        "SmartATS Demo Payment\n\n" +
+        "Selected Plan: " + planName +
+        "\nAmount: ₹" + amount +
+        "\nDuration: 30 Days\n\n" +
+        "Continue with simulated demo payment?"
     );
+
+    if (!confirmPayment) {
+        return;
+    }
+
+    // Correct Flask endpoint with required plan_name
+    const paymentUrl =
+        "{{ url_for('demo_payment', plan_name='PLAN_PLACEHOLDER') }}"
+        .replace("PLAN_PLACEHOLDER", encodeURIComponent(planName));
+
+    // POST form
+    const form = document.createElement("form");
+
+    form.method = "POST";
+    form.action = paymentUrl;
+
+    document.body.appendChild(form);
+
+    form.submit();
 }
+
 </script>
 
 </body>

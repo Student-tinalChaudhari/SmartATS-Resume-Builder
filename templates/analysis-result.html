@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATS Analysis Result | SmartATS</title>
+<title>Advanced ATS Report | SmartATS</title>
 
 <style>
 * {
@@ -20,7 +20,7 @@ body {
 }
 
 .sidebar {
-    width: 230px;
+    width: 240px;
     height: 100vh;
     background: #25285c;
     color: white;
@@ -28,6 +28,7 @@ body {
     position: fixed;
     left: 0;
     top: 0;
+    overflow-y: auto;
 }
 
 .logo {
@@ -40,31 +41,40 @@ body {
     display: block;
     color: #ddd;
     text-decoration: none;
-    padding: 15px;
-    margin: 10px 0;
+    padding: 14px;
+    margin: 9px 0;
     border-radius: 9px;
+    transition: 0.3s;
 }
 
-.sidebar a:hover {
+.sidebar a:hover,
+.sidebar a.active {
     background: #4145a0;
     color: white;
 }
 
 .main {
-    margin-left: 230px;
+    margin-left: 240px;
     padding: 35px;
+    max-width: 1600px;
 }
 
 .header {
     background: linear-gradient(120deg, #4f46e5, #8b5cf6);
     color: white;
-    padding: 28px;
-    border-radius: 16px;
+    padding: 30px;
+    border-radius: 17px;
     margin-bottom: 25px;
 }
 
 .header h1 {
+    font-size: 28px;
     margin-bottom: 10px;
+}
+
+.header p {
+    opacity: 0.9;
+    line-height: 1.6;
 }
 
 .panel {
@@ -75,20 +85,33 @@ body {
     box-shadow: 0 4px 16px #0000000d;
 }
 
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.panel-subtitle {
+    color: #777;
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
 .score-layout {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 35px;
     flex-wrap: wrap;
 }
 
 .score-ring {
-    width: 165px;
-    height: 165px;
+    width: 175px;
+    height: 175px;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: conic-gradient(#4f46e5 0%, #e6e8f0 0%);
+    background: #e6e8f0;
     position: relative;
     flex-shrink: 0;
 }
@@ -96,8 +119,8 @@ body {
 .score-ring:before {
     content: "";
     position: absolute;
-    width: 125px;
-    height: 125px;
+    width: 135px;
+    height: 135px;
     background: white;
     border-radius: 50%;
 }
@@ -105,7 +128,7 @@ body {
 .score-value {
     position: relative;
     text-align: center;
-    font-size: 32px;
+    font-size: 35px;
     font-weight: bold;
     color: #4f46e5;
 }
@@ -114,20 +137,79 @@ body {
     display: block;
     font-size: 12px;
     color: #777;
+    margin-top: 5px;
+}
+
+.score-description {
+    flex: 1;
+    min-width: 220px;
+}
+
+.score-description h2 {
+    margin-bottom: 10px;
+}
+
+.score-description p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.score-badge {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 14px;
+    background: #eef0ff;
+    color: #4f46e5;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px #0000000d;
+}
+
+.stat-card p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    color: #4f46e5;
+}
+
+.stat-card small {
+    color: #888;
+    display: block;
+    margin-top: 7px;
 }
 
 .columns {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
 
 .item {
-    padding: 10px 12px;
-    margin: 8px 0;
+    padding: 12px 14px;
+    margin: 9px 0;
     background: #f5f6fb;
-    border-radius: 7px;
+    border-radius: 8px;
     overflow-wrap: anywhere;
+    line-height: 1.5;
+    font-size: 14px;
 }
 
 .good {
@@ -142,22 +224,109 @@ body {
     border-left: 4px solid #4f46e5;
 }
 
+.keyword {
+    display: inline-block;
+    padding: 9px 13px;
+    margin: 5px;
+    border-radius: 7px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.keyword-good {
+    background: #e7f8ef;
+    color: #087b4b;
+}
+
+.keyword-bad {
+    background: #fff0f0;
+    color: #c03948;
+}
+
+.progress-row {
+    margin-bottom: 20px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.progress-track {
+    height: 11px;
+    background: #e9eaf2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+    border-radius: 20px;
+    width: 0;
+}
+
+.empty {
+    color: #888;
+    font-size: 14px;
+    padding: 12px 0;
+}
+
+.number {
+    display: inline-grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    background: #e9eaff;
+    color: #4f46e5;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 12px;
+    margin-right: 7px;
+}
+
 .button {
     display: inline-block;
     background: #4f46e5;
     color: white;
     text-decoration: none;
-    padding: 13px 20px;
+    padding: 13px 19px;
     border-radius: 8px;
-    margin: 5px 8px 5px 0;
+    margin: 6px 8px 6px 0;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
 .button:hover {
     background: #3730a3;
+    transform: translateY(-2px);
 }
 
 .secondary {
     background: #333b5b;
+}
+
+.secondary:hover {
+    background: #252b43;
+}
+
+.disclaimer {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 15px 0 25px;
+}
+
+@media(max-width: 900px) {
+    .columns {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media(max-width: 700px) {
@@ -165,11 +334,40 @@ body {
         width: 100%;
         height: auto;
         position: relative;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 12px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+        font-size: 12px;
     }
 
     .main {
         margin-left: 0;
+        padding: 17px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .panel {
         padding: 18px;
+    }
+
+    .score-ring {
+        width: 145px;
+        height: 145px;
+    }
+
+    .score-ring:before {
+        width: 110px;
+        height: 110px;
     }
 }
 </style>
@@ -177,129 +375,506 @@ body {
 
 <body>
 
+<!-- SIDEBAR -->
+
 <div class="sidebar">
+
     <div class="logo">SmartATS</div>
 
     <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
     <a href="{{ url_for('resume_builder') }}">Resume Builder</a>
-    <a href="{{ url_for('analyzer') }}">Resume Analyzer</a>
+
+    <a href="{{ url_for('analyzer') }}" class="active">Resume Analyzer</a>
+
     <a href="{{ url_for('my_resumes') }}">My Resumes</a>
+
+    <a href="{{ url_for('subscription') }}">Subscription</a>
+
     <a href="{{ url_for('logout') }}">Logout</a>
+
 </div>
+
 
 <div class="main">
 
+    <!-- HEADER -->
+
     <div class="header">
-        <h1>ATS Analysis Report</h1>
-        <p>Your resume analysis results are ready.</p>
+
+        <h1>Advanced ATS Analysis Report</h1>
+
+        <p>
+            Your resume has been analyzed against the provided job description.
+            Review your score, skill gaps and improvement opportunities.
+        </p>
+
     </div>
+
+
+    <!-- OVERALL SCORE -->
 
     <div class="panel">
-        <h2>Overall ATS Score</h2>
+
+        <h2>Overall ATS Match Score</h2>
 
         <div class="score-layout">
-            <div class="score-ring" data-score="{{ score }}">
+
+            <div
+                class="score-ring"
+                data-score="{{ score|default(0) }}"
+            >
+
                 <div class="score-value">
-                    {{ score }}%
-                    <small>ATS Score</small>
+
+                    {{ score|default(0) }}%
+
+                    <small>ATS Match</small>
+
                 </div>
+
             </div>
 
-            <div>
+
+            <div class="score-description">
+
                 <h2>Resume Performance</h2>
-                <p>Your resume has been analyzed against the provided job description.</p>
-                <p style="margin-top:12px;">
-                    Improve your missing skills and keywords to make your resume more relevant.
+
+                <p>
+                    This score represents the approximate matching of
+                    detected skills and keywords between your resume
+                    and the job description.
                 </p>
+
+                <div class="score-badge" id="scoreLabel">
+                    Analysis Completed
+                </div>
+
             </div>
+
         </div>
+
     </div>
+
+
+    <!-- SCORE STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <p>Skill Match Score</p>
+
+            <h2>{{ skill_score|default(0) }}%</h2>
+
+            <small>Required skills detected</small>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>Keyword Match Score</p>
+
+            <h2>{{ keyword_score|default(0) }}%</h2>
+
+            <small>Job keywords detected</small>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>Matched Skills</p>
+
+            <h2>{{ matched_skills|length }}</h2>
+
+            <small>Skills found in resume</small>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>Missing Skills</p>
+
+            <h2>{{ missing_skills|length }}</h2>
+
+            <small>Skills to review</small>
+
+        </div>
+
+    </div>
+
+
+    <!-- SKILLS GAP ANALYSIS -->
+
+    <div class="panel">
+
+        <h2>Skills Gap Analysis</h2>
+
+        <p class="panel-subtitle">
+            Comparison of skills mentioned in the job description
+            with skills detected in your resume.
+        </p>
+
+        <div class="progress-row">
+
+            <div class="progress-info">
+
+                <span>Skill Match</span>
+
+                <span>{{ skill_score|default(0) }}%</span>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div
+                    class="progress-fill"
+                    data-width="{{ skill_score|default(0) }}"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="columns">
+
+            <div>
+
+                <h3>Matched Skills</h3>
+
+                {% for item in matched_skills %}
+
+                    <div class="item good">
+                        ✓ {{ item }}
+                    </div>
+
+                {% else %}
+
+                    <p class="empty">No matched skills found.</p>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div>
+
+                <h3>Missing Skills</h3>
+
+                {% for item in missing_skills %}
+
+                    <div class="item bad">
+                        ✗ {{ item }}
+                    </div>
+
+                {% else %}
+
+                    <p class="empty">No missing skills detected.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <p class="panel-subtitle" style="margin-top:18px;">
+
+            Required Skills:
+            {{ skill_gap.required_count|default(0) }}
+
+            &nbsp; | &nbsp;
+
+            Matched:
+            {{ skill_gap.matched_count|default(0) }}
+
+            &nbsp; | &nbsp;
+
+            Missing:
+            {{ skill_gap.missing_count|default(0) }}
+
+        </p>
+
+    </div>
+
+
+    <!-- KEYWORD ANALYSIS -->
 
     <div class="columns">
 
         <div class="panel">
-            <h2>Matched Skills</h2>
-            {% for item in matched_skills %}
-                <div class="item good">✓ {{ item }}</div>
+
+            <h2>Matched Keywords</h2>
+
+            <p class="panel-subtitle">
+                Keywords found in both resume and job description.
+            </p>
+
+            {% for item in matched_keywords %}
+
+                <span class="keyword keyword-good">
+                    ✓ {{ item }}
+                </span>
+
             {% else %}
-                <p>No matched skills found.</p>
+
+                <p class="empty">No matched keywords found.</p>
+
             {% endfor %}
+
         </div>
 
-        <div class="panel">
-            <h2>Missing Skills</h2>
-            {% for item in missing_skills %}
-                <div class="item bad">✗ {{ item }}</div>
-            {% else %}
-                <p>No missing skills found.</p>
-            {% endfor %}
-        </div>
 
         <div class="panel">
-            <h2>Strengths</h2>
-            {% for item in strengths %}
-                <div class="item good">{{ item }}</div>
-            {% else %}
-                <p>No strengths available.</p>
-            {% endfor %}
-        </div>
 
-        <div class="panel">
-            <h2>Weak Points</h2>
-            {% for item in weak_points %}
-                <div class="item bad">{{ item }}</div>
+            <h2>Missing Keywords</h2>
+
+            <p class="panel-subtitle">
+                Review these words and add them only when they accurately
+                describe your experience or skills.
+            </p>
+
+            {% for item in missing_keywords %}
+
+                <span class="keyword keyword-bad">
+                    + {{ item }}
+                </span>
+
             {% else %}
-                <p>No weak points available.</p>
+
+                <p class="empty">No missing keywords detected.</p>
+
             {% endfor %}
+
         </div>
 
     </div>
 
+
+    <!-- STRENGTHS AND WEAK POINTS -->
+
+    <div class="columns">
+
+        <div class="panel">
+
+            <h2>Resume Strengths</h2>
+
+            <p class="panel-subtitle">
+                Positive elements detected in your resume.
+            </p>
+
+            {% for item in strengths %}
+
+                <div class="item good">
+                    ✓ {{ item }}
+                </div>
+
+            {% else %}
+
+                <p class="empty">No strengths available.</p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="panel">
+
+            <h2>Areas to Improve</h2>
+
+            <p class="panel-subtitle">
+                Points that may need additional attention.
+            </p>
+
+            {% for item in weak_points %}
+
+                <div class="item bad">
+                    ! {{ item }}
+                </div>
+
+            {% else %}
+
+                <p class="empty">No weak points detected.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- IMPROVEMENT SUGGESTIONS -->
+
     <div class="panel">
-        <h2>Improvement Suggestions</h2>
+
+        <h2>Resume Improvement Suggestions</h2>
+
+        <p class="panel-subtitle">
+            Follow these recommendations to improve the relevance
+            and clarity of your resume.
+        </p>
 
         {% for item in suggestions %}
+
             <div class="item tip">
-                {{ loop.index }}. {{ item }}
+
+                <span class="number">{{ loop.index }}</span>
+
+                {{ item }}
+
             </div>
+
         {% else %}
-            <p>No suggestions available.</p>
+
+            <p class="empty">No suggestions available.</p>
+
         {% endfor %}
+
     </div>
 
+
+    <!-- ATS OPTIMIZATION -->
+
     <div class="panel">
+
+        <h2>ATS Optimization Tips</h2>
+
+        <p class="panel-subtitle">
+            General formatting and content recommendations.
+        </p>
+
+        {% for item in ats_tips %}
+
+            <div class="item tip">
+
+                ✓ {{ item }}
+
+            </div>
+
+        {% else %}
+
+            <p class="empty">No optimization tips available.</p>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- NEXT STEPS -->
+
+    <div class="panel">
+
         <h2>Next Steps</h2>
-        <p>Use the suggestions above to improve your resume before applying for jobs.</p>
 
-        <br>
+        <p class="panel-subtitle">
+            Download your report or analyze another resume.
+        </p>
 
-        <a href="{{ url_for('download_report') }}" class="button">
-            Download Analysis Report
+        <a
+            href="{{ url_for('download_report') }}"
+            class="button"
+        >
+            Download Advanced PDF Report
         </a>
 
-        <a href="{{ url_for('analyzer') }}" class="button secondary">
+        <a
+            href="{{ url_for('analyzer') }}"
+            class="button secondary"
+        >
             Analyze Another Resume
         </a>
 
-        <a href="{{ url_for('dashboard') }}" class="button secondary">
-            Dashboard
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="button secondary"
+        >
+            Back to Dashboard
         </a>
+
     </div>
 
-    <p style="color:#777;font-size:13px;margin-bottom:20px;">
-        Note: This ATS score is based on keyword matching and is not a complete AI evaluation.
+
+    <p class="disclaimer">
+
+        Disclaimer: This ATS match score is an approximate,
+        rule-based comparison of detected keywords and skills.
+        It is not an official score from an employer or ATS provider.
+        Missing keywords should only be added when they truthfully
+        represent your qualifications.
+
     </p>
 
 </div>
 
+
 <script>
+
+// ---------------------------------------
+// SCORE CIRCLE
+// ---------------------------------------
+
 document.querySelectorAll(".score-ring").forEach(function(ring) {
+
     let score = Number(ring.dataset.score) || 0;
+
     score = Math.max(0, Math.min(100, score));
 
     ring.style.background =
         `conic-gradient(#4f46e5 ${score}%, #e6e8f0 ${score}%)`;
+
 });
+
+
+// ---------------------------------------
+// SCORE LABEL
+// ---------------------------------------
+
+const scoreElement = document.querySelector(".score-ring");
+
+const scoreLabel = document.getElementById("scoreLabel");
+
+if (scoreElement && scoreLabel) {
+
+    const score = Number(scoreElement.dataset.score) || 0;
+
+    if (score >= 80) {
+
+        scoreLabel.textContent = "Strong Keyword Match";
+
+    } else if (score >= 60) {
+
+        scoreLabel.textContent = "Good Match - Some Improvements Needed";
+
+    } else if (score >= 40) {
+
+        scoreLabel.textContent = "Moderate Match - Improve Your Resume";
+
+    } else {
+
+        scoreLabel.textContent = "Needs Improvement";
+
+    }
+
+}
+
+
+// ---------------------------------------
+// SKILL PROGRESS BAR
+// ---------------------------------------
+
+document.querySelectorAll(".progress-fill").forEach(function(bar) {
+
+    let width = Number(bar.dataset.width) || 0;
+
+    width = Math.max(0, Math.min(100, width));
+
+    bar.style.width = width + "%";
+
+});
+
 </script>
 
 </body>

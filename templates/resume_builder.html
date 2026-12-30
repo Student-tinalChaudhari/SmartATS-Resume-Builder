@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartATS | Resume Builder</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fc;
+            color: #20243a;
+        }
+
+        .header {
+            background: #171b38;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #8c7bff;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            padding: 11px 17px;
+            background: #5144c9;
+            border-radius: 8px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 29px;
+            margin-bottom: 9px;
+        }
+
+        .heading p {
+            color: #777d91;
+            line-height: 1.6;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px #00000008;
+        }
+
+        .section-title {
+            font-size: 19px;
+            margin: 28px 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: #5144c9;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dfe1eb;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #6554dc;
+            box-shadow: 0 0 0 3px #6554dc15;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .template-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .template-option {
+            border: 1px solid #ddd;
+            padding: 15px 10px;
+            border-radius: 9px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .template-option input {
+            width: auto;
+            margin-bottom: 9px;
+        }
+
+        .template-option label {
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #6554dc;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #4938bd;
+        }
+
+        .note {
+            background: #f2efff;
+            padding: 15px;
+            border-radius: 8px;
+            color: #5144c9;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        @media(max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .template-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .heading h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Smart<span>ATS.</span></div>
+
+    <a href="{{ url_for('dashboard') }}">
+        <i class="fas fa-arrow-left"></i> Dashboard
+    </a>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h1><i class="fas fa-file-signature"></i> AI Resume Builder</h1>
+        <p>Create a professional and ATS-friendly resume using your information.</p>
+    </div>
+
+    <div class="form-card">
+
+        <div class="note">
+            <i class="fas fa-info-circle"></i>
+            Fill in your details accurately. Use simple headings and measurable
+            achievements to make your resume stronger.
+        </div>
+
+        <form action="{{ url_for('generate_resume') }}" method="POST">
+
+            <h2 class="section-title">Choose Resume Template</h2>
+
+            <div class="template-options">
+
+                <div class="template-option">
+                    <input type="radio" id="modern" name="template"
+                           value="modern" checked required>
+                    <label for="modern">Modern</label>
+                </div>
+
+                <div class="template-option">
+                    <input type="radio" id="classic" name="template"
+                           value="classic">
+                    <label for="classic">Classic</label>
+                </div>
+
+                <div class="template-option">
+                    <input type="radio" id="minimal" name="template"
+                           value="minimal">
+                    <label for="minimal">Minimal</label>
+                </div>
+
+                <div class="template-option">
+                    <input type="radio" id="creative" name="template"
+                           value="creative">
+                    <label for="creative">Creative</label>
+                </div>
+
+            </div>
+
+            <h2 class="section-title">Personal Information</h2>
+
+            <div class="grid">
+
+                <div class="field">
+                    <label>Full Name *</label>
+                    <input type="text" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="field">
+                    <label>Email Address *</label>
+                    <input type="email" name="email" placeholder="example@gmail.com" required>
+                </div>
+
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" placeholder="Enter phone number">
+                </div>
+
+                <div class="field">
+                    <label>Location</label>
+                    <input type="text" name="location" placeholder="City, State">
+                </div>
+
+                <div class="field">
+                    <label>LinkedIn Profile</label>
+                    <input type="url" name="linkedin" placeholder="https://linkedin.com/in/yourprofile">
+                </div>
+
+                <div class="field">
+                    <label>GitHub Profile</label>
+                    <input type="url" name="github" placeholder="https://github.com/yourusername">
+                </div>
+
+            </div>
+
+            <h2 class="section-title">Professional Summary</h2>
+
+            <div class="field">
+                <label>Career Objective</label>
+                <textarea name="objective"
+                placeholder="Write a short professional summary about your career goals, skills and interests."></textarea>
+            </div>
+
+            <h2 class="section-title">Education</h2>
+
+            <div class="grid">
+
+                <div class="field">
+                    <label>Degree / Qualification</label>
+                    <input type="text" name="degree"
+                    placeholder="M.Sc. Computer Science">
+                </div>
+
+                <div class="field">
+                    <label>College / University</label>
+                    <input type="text" name="college"
+                    placeholder="College Name">
+                </div>
+
+                <div class="field full">
+                    <label>Passing Year</label>
+                    <input type="text" name="year"
+                    placeholder="2027">
+                </div>
+
+            </div>
+
+            <h2 class="section-title">Technical Skills</h2>
+
+            <div class="field">
+                <label>Skills</label>
+                <textarea name="skills"
+                placeholder="Python, Flask, HTML, CSS, JavaScript, MySQL, Git"></textarea>
+            </div>
+
+            <h2 class="section-title">Projects</h2>
+
+            <div class="grid">
+
+                <div class="field full">
+                    <label>Project Name</label>
+                    <input type="text" name="project_name"
+                    placeholder="Enter your project name">
+                </div>
+
+                <div class="field full">
+                    <label>Project Description</label>
+                    <textarea name="project_description"
+                    placeholder="Describe your project, technologies used and your contribution."></textarea>
+                </div>
+
+            </div>
+
+            <h2 class="section-title">Experience / Internship</h2>
+
+            <div class="grid">
+
+                <div class="field">
+                    <label>Company Name</label>
+                    <input type="text" name="company"
+                    placeholder="Company Name">
+                </div>
+
+                <div class="field">
+                    <label>Job Role</label>
+                    <input type="text" name="role"
+                    placeholder="Intern / Developer">
+                </div>
+
+                <div class="field full">
+                    <label>Experience Details</label>
+                    <textarea name="experience"
+                    placeholder="Describe your responsibilities, work and achievements."></textarea>
+                </div>
+
+            </div>
+
+            <h2 class="section-title">Additional Information</h2>
+
+            <div class="field">
+                <label>Achievements</label>
+                <textarea name="achievements"
+                placeholder="Mention awards, certifications or accomplishments."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Certifications</label>
+                <textarea name="certifications"
+                placeholder="Enter your certifications and courses."></textarea>
+            </div>
+
+            <div class="field">
+                <label>Languages</label>
+                <input type="text" name="languages"
+                placeholder="English, Hindi, Marathi">
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-magic"></i>
+                Generate Professional Resume
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
