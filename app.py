@@ -4,8 +4,14 @@ import fitz
 from io import BytesIO
 from functools import wraps
 
-from flask import Flask, render_template, request, session, send_file, redirect, url_for
-from werkzeug.security import generate_password_hash, check_password_hash
+from flask import (
+    Flask, render_template, request, session,
+    send_file, redirect, url_for
+)
+
+from werkzeug.security import (
+    generate_password_hash, check_password_hash
+)
 from werkzeug.utils import secure_filename
 
 from reportlab.pdfgen import canvas
@@ -25,6 +31,7 @@ os.makedirs("uploads", exist_ok=True)
 create_database()
 
 
+# LOGIN REQUIRED DECORATOR
 def login_required(function):
     @wraps(function)
     def wrapper(*args, **kwargs):
@@ -34,11 +41,13 @@ def login_required(function):
     return wrapper
 
 
+# HOME
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
+# SIGNUP
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
     if "user_id" in session:
@@ -72,6 +81,7 @@ def signup():
     return render_template("signup.html", error=error)
 
 
+# LOGIN
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if "user_id" in session:
@@ -95,12 +105,14 @@ def login():
     return render_template("login.html", error=error)
 
 
+# LOGOUT
 @app.route("/logout")
 def logout():
     session.clear()
     return redirect(url_for("home"))
 
 
+# DASHBOARD
 @app.route("/dashboard")
 @login_required
 def dashboard():
@@ -116,12 +128,21 @@ def dashboard():
     )
 
 
+# SUBSCRIPTION PLANS
+@app.route("/subscription")
+@login_required
+def subscription():
+    return render_template("subscription.html")
+
+
+# RESUME BUILDER
 @app.route("/resume-builder")
 @login_required
 def resume_builder():
     return render_template("resume-builder.html")
 
 
+# GENERATE RESUME
 @app.route("/generate-resume", methods=["POST"])
 @login_required
 def generate_resume():
@@ -129,6 +150,7 @@ def generate_resume():
     return render_template("result.html", data=request.form)
 
 
+# MY RESUMES
 @app.route("/my-resumes")
 @login_required
 def my_resumes():
@@ -136,6 +158,7 @@ def my_resumes():
     return render_template("my-resumes.html", resumes=resumes)
 
 
+# DELETE RESUME
 @app.route("/delete-resume/<int:resume_id>", methods=["POST"])
 @login_required
 def remove_resume(resume_id):
@@ -143,6 +166,7 @@ def remove_resume(resume_id):
     return redirect(url_for("my_resumes"))
 
 
+# EDIT RESUME
 @app.route("/edit-resume/<int:resume_id>", methods=["GET", "POST"])
 @login_required
 def edit_resume(resume_id):
@@ -159,6 +183,7 @@ def edit_resume(resume_id):
     return render_template("edit-resume.html", resume=resume)
 
 
+# DOWNLOAD RESUME PDF
 @app.route("/download-resume/<int:resume_id>")
 @login_required
 def download_resume(resume_id):
@@ -230,12 +255,14 @@ def download_resume(resume_id):
     )
 
 
+# ATS ANALYZER
 @app.route("/analyzer")
 @login_required
 def analyzer():
     return render_template("analyzer.html")
 
 
+# ANALYZE RESUME
 @app.route("/analyze", methods=["POST"])
 @login_required
 def analyze():
@@ -333,6 +360,7 @@ def analyze():
     return render_template("analysis-result.html", **report)
 
 
+# DOWNLOAD ANALYSIS REPORT
 @app.route("/download-report")
 @login_required
 def download_report():

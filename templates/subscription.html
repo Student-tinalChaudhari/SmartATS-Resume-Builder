@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartATS - Subscription Plans</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6ff;
+            color: #202344;
+            padding: 45px 20px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .plans {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .plan {
+            background: white;
+            padding: 30px 22px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px #00000012;
+            border: 1px solid #e5e7f5;
+        }
+
+        .featured {
+            border: 2px solid #635bdb;
+            transform: translateY(-8px);
+        }
+
+        .plan h2 {
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 38px;
+            font-weight: bold;
+            color: #554bd5;
+            margin: 20px 0;
+        }
+
+        .price small {
+            font-size: 14px;
+            color: #777;
+        }
+
+        ul {
+            list-style: none;
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #5b50d6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4037ae;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            color: #554bd5;
+            text-decoration: none;
+        }
+
+        @media(max-width: 750px) {
+            .plans {
+                grid-template-columns: 1fr;
+            }
+
+            .featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Choose Your SmartATS Plan</h1>
+
+    <p class="subtitle">
+        Build better resumes and improve your ATS score.
+    </p>
+
+    <div class="plans">
+
+        <div class="plan">
+            <h2>Free</h2>
+            <div class="price">₹0</div>
+
+            <ul>
+                <li>✓ 1 Resume Creation</li>
+                <li>✓ Basic Resume Download</li>
+                <li>✓ Limited ATS Analysis</li>
+            </ul>
+
+            <button onclick="alert('You selected Free Plan')">
+                Current Free Plan
+            </button>
+        </div>
+
+        <div class="plan">
+            <h2>Basic</h2>
+            <div class="price">₹49 <small>/ month</small></div>
+
+            <ul>
+                <li>✓ 5 Resume Creations</li>
+                <li>✓ 10 ATS Analyses</li>
+                <li>✓ PDF Downloads</li>
+                <li>✓ Matched Skills</li>
+                <li>✓ Missing Skills</li>
+            </ul>
+
+            <button onclick="selectPlan('basic', 49)">
+                Choose Basic
+            </button>
+        </div>
+
+        <div class="plan featured">
+            <h2>Advanced ⭐</h2>
+            <div class="price">₹99 <small>/ month</small></div>
+
+            <ul>
+                <li>✓ Unlimited Resume Creation</li>
+                <li>✓ Unlimited ATS Analysis</li>
+                <li>✓ Detailed ATS Reports</li>
+                <li>✓ Advanced Skill Matching</li>
+                <li>✓ PDF Report Download</li>
+            </ul>
+
+            <button onclick="selectPlan('advanced', 99)">
+                Choose Advanced
+            </button>
+        </div>
+
+    </div>
+
+    <a href="/dashboard" class="back">← Back to Dashboard</a>
+
+</div>
+
+<script>
+function selectPlan(plan, amount) {
+    alert(
+        "You selected " + plan.toUpperCase() +
+        " Plan for ₹" + amount +
+        ". Payment integration will be added next."
+    );
+}
+</script>
+
+</body>
+</html>
